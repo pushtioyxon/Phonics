@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fonika sayohati</title>
+<meta name="claude:search" content="Kichik bolalar uchun ingliz tili fonikasi (phonics) bo'yicha interaktiv sayt. Bola xaritadagi 31 ta darsdan iborat 6 bo'limdan o'tadi: 26 ta harf tovushi, sh, ch, th, ng, ee, ea, oo, ai/ay, oa/ow, igh, ar, or, er/ir/ur, ou/ow, oi/oy, sehrli e, jim harflar va qiyin so'zlar. Har darsda tushuntirish, tinglash o'yini, so'z yasash va pufakcha portlatish o'yini bor. Yorqin sariq-ko'k rangli, boyqush maskotli bolalar o'yini ko'rinishida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#121842);--card:light-dark(#ffffff,#1e2858);--soft:light-dark(#fff3bf,#28336e);--ink:light-dark(#1d1b3a,#f5f2ff);--mute:light-dark(#5b587a,#b9b6e0);--blue:light-dark(#1f56e0,#6f97ff);--coral:#ff5a5f;--green:#1fae63;--sh:0 6px 0 light-dark(rgba(29,27,58,.18),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.big{background:var(--coral);color:#fff;font-size:22px;font-weight:800;padding:12px 30px;border-radius:999px;box-shadow:var(--sh);min-height:52px}
+.big:active{transform:translateY(4px);box-shadow:none}
+.ghost{background:var(--card);font-weight:700;padding:10px 20px;border-radius:999px;box-shadow:var(--sh);min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;padding:28px 16px 40px;border-radius:0 0 48px 48px}
+.hero .in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero h1{font-size:clamp(38px,7vw,58px);line-height:1.02;margin:0 0 10px;font-weight:800}
+.hero p{font-size:19px;margin:0 0 16px;max-width:30em;opacity:.95}
+.hero .chip{display:inline-flex;gap:8px;align-items:center;background:#ffd84d;color:#1d1b3a;font-weight:800;padding:6px 16px;border-radius:999px;font-size:19px}
+.owl{width:100%;max-width:300px;justify-self:center;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+@media(max-width:620px){.hero .in{grid-template-columns:1fr;text-align:center}.owl{max-width:170px;grid-row:1}.hero p{margin-inline:auto}}
+</style>
+<header class="hero">
+  <div class="in">
+    <div>
+      <h1>Fonika sayohati</h1>
+      <p>Ingliz tilida o'qishni noldan to'liq o'rganamiz: 26 ta harf tovushi, <b>sh</b>, <b>ch</b>, <b>th</b>, <b>ee</b>, <b>oo</b>, <b>ar</b>, <b>ou</b>, sehrli e, jim harflar va boshqalar — 6 bo'lim, 31 ta dars. Har darsda 3 ta o'yin bor!</p>
+      <span class="chip">⭐ <span id="total">0</span> / <span id="max">93</span> yulduz</span>
+    </div>
+    <svg class="owl" viewBox="0 0 200 200" role="img" aria-label="Boyqush">
+      <path d="M48 52 L62 20 L82 46 Z M152 52 L138 20 L118 46 Z" fill="#8a5a2b"/>
+      <ellipse cx="100" cy="112" rx="66" ry="76" fill="#a86b34"/>
+      <ellipse cx="100" cy="135" rx="40" ry="46" fill="#f3d9a8"/>
+      <path d="M78 128q6 6 12 0M96 140q6 6 12 0M110 128q6 6 12 0M86 152q6 6 12 0M104 158q6 6 12 0" stroke="#c99a5c" stroke-width="3" fill="none"/>
+      <circle cx="72" cy="80" r="28" fill="#fff"/><circle cx="128" cy="80" r="28" fill="#fff"/>
+      <circle cx="76" cy="82" r="13" fill="#1d1b3a"/><circle cx="124" cy="82" r="13" fill="#1d1b3a"/>
+      <circle cx="80" cy="77" r="4" fill="#fff"/><circle cx="128" cy="77" r="4" fill="#fff"/>
+      <path d="M92 98 L108 98 L100 114 Z" fill="#ff9f1c"/>
+      <ellipse cx="40" cy="128" rx="14" ry="34" fill="#8a5a2b" transform="rotate(14 40 128)"/>
+      <ellipse cx="160" cy="128" rx="14" ry="34" fill="#8a5a2b" transform="rotate(-14 160 128)"/>
+      <path d="M80 186h14M106 186h14" stroke="#ff9f1c" stroke-width="7" stroke-linecap="round"/>
+      <rect x="64" y="34" width="72" height="12" rx="3" fill="#1d1b3a"/><path d="M60 34h80l-40-16z" fill="#1d1b3a"/><path d="M134 36v22" stroke="#ffd84d" stroke-width="3"/><circle cx="134" cy="60" r="5" fill="#ffd84d"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+main{max-width:1000px;margin:0 auto;padding:28px 16px 40px}
+.map{display:flex;flex-direction:column;gap:16px;max-width:620px;margin:auto;position:relative}
+.map h2{text-align:center;font-size:30px;margin:0 0 4px}
+.stop{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:30px;padding:10px 18px 10px 10px;box-shadow:var(--sh);text-align:left;width:min(100%,430px)}
+.chap .stop:nth-of-type(3n+2){margin-left:auto}.chap .stop:nth-of-type(3n+3){margin-inline:auto}
+.stop .g{flex:none;width:74px;height:74px;border-radius:50%;background:var(--blue);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;line-height:1}
+.stop.done .g{background:var(--green)}
+.stop .n{font-size:14px;color:var(--mute);font-weight:700}.stop .t{font-size:21px;font-weight:800;line-height:1.15}
+.stop .st{font-size:18px;letter-spacing:2px}
+.chap{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+.chap h3{margin:0;font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-bottom:3px dashed light-dark(rgba(29,27,58,.25),rgba(255,255,255,.25));padding-bottom:6px}
+.chap h3 span{background:var(--coral);color:#fff;border-radius:999px;padding:0 12px;font-size:16px}
+.chap h3 small{margin-left:auto;color:var(--mute);font-size:16px}
+.lead{text-align:center;margin:0;color:var(--mute);font-weight:700}
+.unl{align-self:center;margin-top:20px}
+.stop.lock{opacity:.6;cursor:not-allowed}.stop.lock .g{background:#9a98b5}
+.stop:not(.lock):hover{transform:translateY(-2px)}
+</style>
+<main id="app"></main>
+
+<style>
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{margin:0;font-size:28px;flex:1}
+.steps{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.steps span{flex:1;min-width:70px;text-align:center;font-size:14px;font-weight:700;padding:4px 6px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.steps span.on{background:var(--coral);color:#fff}.steps span.ok{background:var(--green);color:#fff}
+.panel{background:var(--card);border-radius:36px;padding:24px clamp(14px,4vw,36px);box-shadow:var(--sh);text-align:center}
+.eq{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.eq .t{min-width:76px;height:86px;padding:0 14px;border-radius:22px;background:var(--blue);color:#fff;font-size:50px;font-weight:800;display:grid;place-items:center;line-height:1}
+.eq .t.uz{background:var(--coral);font-size:38px}
+.eq .op{font-size:40px;font-weight:800;color:var(--mute)}
+.rule{font-size:20px;max-width:34em;margin:0 auto 16px}
+.snd{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:0 0 18px}
+.sbtn{background:var(--soft);border-radius:22px;padding:10px;display:flex;flex-direction:column;align-items:center}
+.sbtn b{font-size:40px;line-height:1.1;color:var(--blue)}.sbtn small{font-size:15px;color:var(--mute)}
+h3{margin:8px 0 12px;font-size:21px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+.wc,.op2{background:var(--soft);border-radius:24px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;box-shadow:var(--sh);transition:transform .15s}
+.wc:active,.op2:active{transform:scale(.95)}
+.em{font-size:56px;line-height:1.15}
+.wd{font-size:28px;font-weight:800;letter-spacing:1px}
+.wd b{color:var(--coral)}
+.ch{font-size:14px;color:var(--mute)}
+.ask{font-size:22px;font-weight:700;margin:0 0 10px}
+.spk{width:84px;height:84px;border-radius:50%;background:var(--blue);color:#fff;font-size:40px;box-shadow:var(--sh);margin-bottom:18px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:560px;margin:auto}
+.op2 .em{font-size:clamp(48px,12vw,74px)}
+.op2.good{background:var(--green);color:#fff}.op2.good .wd b{color:#fff}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.cnt{margin-top:16px;font-weight:700;color:var(--mute)}
+.bigem{font-size:96px;line-height:1.1}
+.slots{display:flex;justify-content:center;gap:8px;margin:10px 0 20px;flex-wrap:wrap}
+.slot{min-width:72px;height:80px;padding:0 10px;border:4px dashed var(--mute);border-radius:20px;display:grid;place-items:center;font-size:40px;font-weight:800}
+.slot.f{border-style:solid;border-color:var(--green);background:var(--green);color:#fff}
+.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tile{min-width:72px;height:72px;padding:0 14px;border-radius:20px;background:var(--blue);color:#fff;font-size:36px;font-weight:800;box-shadow:var(--sh)}
+.tile.used{visibility:hidden}
+.target{display:inline-block;background:var(--coral);color:#fff;font-size:44px;font-weight:800;border-radius:20px;padding:0 20px;margin:0 6px;vertical-align:middle}
+.pond{position:relative;height:420px;border-radius:30px;overflow:hidden;background:linear-gradient(light-dark(#8fd8ff,#1b3b8f),light-dark(#3aa0ff,#0e1f55));margin-top:12px}
+.bub{position:absolute;bottom:-130px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0 9%,rgba(255,255,255,.55) 10%,rgba(255,255,255,.25) 60%,rgba(255,255,255,.5));border:3px solid rgba(255,255,255,.9);color:#1d1b3a;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:rise linear forwards}
+.bub .em{font-size:38px;line-height:1}.bub .w{font-size:20px;font-weight:800}
+.bub.pop{animation:pop .3s forwards!important}
+@keyframes rise{to{transform:translateY(-580px)}}
+@keyframes pop{to{transform:scale(1.6);opacity:0}}
+.stars{font-size:72px;letter-spacing:6px;margin:6px 0}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+#fx i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:16px;font-weight:700;max-width:90vw;display:none;z-index:10}
+</style>
+
+<style>
+.parents{background:var(--card);padding:34px 16px;margin-top:10px}
+.parents .in{max-width:1000px;margin:auto}
+.parents h2{margin:0 0 14px;font-size:28px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tips div{background:var(--soft);border-radius:24px;padding:16px 18px}
+.tips b{display:block;font-size:19px;color:var(--blue)}
+footer{text-align:center;padding:18px;font-size:14px;color:var(--mute);background:var(--card)}
+</style>
+<section class="parents">
+  <div class="in">
+    <h2>Ota-onalar va ustozlar uchun</h2>
+    <div class="tips">
+      <div><b>Kuniga 10 daqiqa</b>Bir kunda bitta dars yetarli. Ertasi kuni oldingi darsni takrorlab, keyin yangisiga o'ting.</div>
+      <div><b>Nomini emas, tovushini</b>"s" harfini "es" demang — "sss" deng. Fonikaning asosi shu: bola tovushlarni qo'shib so'z o'qiydi.</div>
+      <div><b>Ovozni yoqing</b>So'zlarni brauzer ovozi o'qib beradi. Telefon jim rejimda bo'lsa, ovoz eshitilmasligi mumkin.</div>
+      <div><b>Maqtang</b>Xato qilsa ham qayta urinib ko'rishga undang. Yulduzlar — kichik g'alabalar uchun.</div>
+    </div>
+  </div>
+</section>
+<footer>Darslar ketma-ket ochiladi; ustozlar xarita pastidagi tugma bilan hammasini ochishi mumkin. Natijalar shu brauzerda saqlanadi.</footer>
+<div id="fx"></div><div id="toast"></div>
+
+<script>
+{
+const W={ant:"🐜",tap:"🚰",pan:"🍳",nap:"😴",pin:"📌",tin:"🥫",cat:"🐱",hen:"🐔",red:"🔴",map:"🗺️",ten:"🔟",egg:"🥚",dog:"🐶",bug:"🐛",sun:"☀️",leg:"🦵",bag:"👜",frog:"🐸",box:"📦",jam:"🍯",zip:"🤐",web:"🕸️",van:"🚐",yes:"✅",six:"6️⃣",fox:"🦊",bus:"🚌",pig:"🐷",bed:"🛏️",hat:"🎩",cup:"🥤",crab:"🦀",drum:"🥁",flag:"🚩",clock:"🕐",stop:"🛑",duck:"🦆",sock:"🧦",bell:"🔔",hill:"⛰️",kiss:"💋",buzz:"🐝",ship:"🚢",fish:"🐟",shell:"🐚",shop:"🏪",dish:"🍽️",chick:"🐥",chips:"🍟",cherry:"🍒",lunch:"🍱",cheese:"🧀",three:"3️⃣",thumb:"👍",bath:"🛁",teeth:"🦷",think:"🤔",ring:"💍",king:"🤴",song:"🎵",sing:"🎤",bang:"💥",whale:"🐋",white:"⚪",phone:"📱",photo:"📷",dolphin:"🐬",elephant:"🐘",bee:"🐝",tree:"🌳",feet:"🦶",sheep:"🐑",green:"🟢",seed:"🌱",tea:"🍵",leaf:"🍃",sea:"🌊",peach:"🍑",meat:"🍖",rain:"🌧️",train:"🚂",snail:"🐌",nail:"💅",paint:"🎨",play:"🎮",cake:"🎂",bike:"🚲",kite:"🪁",bone:"🦴",cube:"🧊",home:"🏠",boat:"⛵",goat:"🐐",coat:"🧥",soap:"🧼",snow:"❄️",bowl:"🥣",pie:"🥧",tie:"👔",light:"💡",night:"🌃",fly:"🪰",cry:"😢",glue:"🧴",blue:"🔵",new:"🆕",screw:"🔩",stew:"🍲",moon:"🌙",spoon:"🥄",boot:"👢",zoo:"🦓",food:"🍜",pool:"🏊",book:"📚",foot:"🦶",cook:"👨‍🍳",wool:"🧶",look:"👀",car:"🚗",star:"⭐",farm:"🚜",shark:"🦈",arm:"💪",park:"🏞️",fork:"🍴",horse:"🐴",corn:"🌽",storm:"⛈️",horn:"📯",bird:"🐦",girl:"👧",shirt:"👕",turtle:"🐢",purse:"👛",burger:"🍔",house:"🏡",mouse:"🐭",cloud:"☁️",cow:"🐄",owl:"🦉",clown:"🤡",coin:"🪙",boy:"👦",toy:"🧸",oil:"🛢️",point:"👉",chair:"🪑",hair:"💇",fair:"🎡",ear:"👂",beard:"🧔",city:"🏙️",pencil:"✏️",mice:"🐁",giraffe:"🦒",gem:"💎",orange:"🍊",knife:"🔪",knee:"🦵",knot:"🪢",write:"✍️",lamb:"🐏",baby:"👶",candy:"🍬",happy:"😀",bunny:"🐰",puppy:"🐕",I:"🙋",you:"🫵",he:"🧒",she:"👩",we:"👫",they:"👨‍👩‍👦",go:"🏃",no:"🙅"};
+
+const C=["Harf tovushlari","So'z o'qishni boshlaymiz","Ikki harf — bitta tovush","Uzun unlilar","R bilan unlilar va qo'shma unlilar","Maxsus qoidalar"];
+
+const L=[
+ {c:0,id:"satpin",g:"s a t",name:"s a t i p n",re:/a/,bt:"a",
+  uz:"Ingliz tilida harfning <b>nomi</b> va <b>tovushi</b> har xil. Masalan, «s» harfining nomi «es», lekin tovushi «sss» — xuddi iloncha 🐍. Har bir harfni bosib, tovushini eshiting.",
+  sounds:[["s","«s» — sss 🐍","sun"],["a","«a» — og'iz keng ochiq","ant"],["t","«t» — t-t-t","tap"],["p","«p» — p-p-p","pan"],["i","«i» — qisqa i","in"],["n","«n» — nnn","nap"]],
+  words:["a|n|t","t|a|p","p|a|n","n|a|p","p|i|n","t|i|n"]},
+ {c:0,id:"ckehrmd",g:"c k e",name:"c k e h r m d",re:/e/,bt:"e",
+  uz:"Yana 7 ta tovush! Diqqat: <b>c</b> va <b>k</b> bir xil o'qiladi — ikkalasi ham «k». <b>e</b> esa qisqa «e».",
+  sounds:[["c","«k» — cat","cat"],["k","«k» — kid","kid"],["e","«e» — qisqa e","egg"],["h","«h» — havo chiqarib","hat"],["r","«r» — yumshoq r","red"],["m","«m» — mmm 😋","man"],["d","«d» — d-d-d","dog"]],
+  words:["c|a|t","h|e|n","r|e|d","m|a|p","t|e|n","e|gg"]},
+ {c:0,id:"goulfb",g:"g o u",name:"g o u l f b",re:/o/,bt:"o",
+  uz:"<b>o</b> qisqa «o» deb o'qiladi. <b>u</b> esa ko'pincha «a» ga o'xshaydi: sun → «san», bug → «bag».",
+  sounds:[["g","«g» — g-g-g","get"],["o","«o» — qisqa o","dog"],["u","«a» ga o'xshash","up"],["l","«l» — lll","leg"],["f","«f» — fff","fan"],["b","«b» — b-b-b","bag"]],
+  words:["d|o|g","b|u|g","s|u|n","l|e|g","b|a|g","f|r|o|g","b|o|x"]},
+ {c:0,id:"jzwvyx",g:"j z w",name:"j z w v y x qu",re:/x/,bt:"x",
+  uz:"Oxirgi harflar! <b>w</b> — lablarni dumaloq qilib «u», <b>x</b> — «ks», <b>qu</b> — doim birga, «kv» deb o'qiladi. Endi 26 ta harfning hammasini bilasiz! 🎉",
+  sounds:[["j","«j» — jam","jam"],["z","«z» — zzz 🐝","zip"],["w","«u» — lab dumaloq","web"],["v","«v» — vvv","van"],["y","«y» — yes","yes"],["x","«ks» — box","box"],["qu","«kv» — queen","queen"]],
+  words:["j|a|m","z|i|p","w|e|b","v|a|n","y|e|s","s|i|x","f|o|x"]},
+
+ {c:1,id:"cvc",g:"c·a·t",name:"Tovushlarni qo'shamiz",re:/u/,bt:"u",
+  uz:"Endi tovushlarni ketma-ket aytib, birlashtiramiz: <b>c – a – t</b> → «ket» → <b>cat</b> 🐱. Avval sekin, keyin tez ayting!",
+  words:["c|a|t","d|o|g","b|u|s","p|i|g","b|e|d","h|a|t","c|u|p","s|u|n"]},
+ {c:1,id:"blend",g:"fr st",name:"Ikki undosh yonma-yon",re:/^(fr|cr|dr|fl|cl|st)/,bt:"fr cr dr fl cl st",
+  uz:"Ba'zan ikki undosh yonma-yon keladi. Ikkalasini ham aniq ayting: <b>f‑r‑o‑g</b> → «frog» 🐸, <b>s‑t‑o‑p</b> → «stop» 🛑.",
+  words:["f|r|o|g","c|r|a|b","d|r|u|m","f|l|a|g","c|l|o|ck","s|t|o|p"]},
+ {c:1,id:"double",g:"ck ll",name:"ck · ll · ss · zz",re:/ck|ll|ss|zz/,bt:"ck ll ss zz",eq:[["c","k"],"«k»"],
+  uz:"Qisqa so'z oxirida ikki harf bitta tovush beradi: <b>ck</b> → «k», <b>ll</b> → «l», <b>ss</b> → «s», <b>zz</b> → «z». Ikki marta o'qimang!",
+  words:["d|u|ck","s|o|ck","b|e|ll","h|i|ll","k|i|ss","b|u|zz"]},
+
+ {c:2,id:"sh",g:"sh",name:"sh — jim bo'l!",re:/sh/,bt:"sh",eq:[["s","h"],"«sh»"],
+  uz:"<b>s</b> va <b>h</b> yonma-yon kelsa, «sh» deb o'qiladi — xuddi o'zbekcha «sh» kabi. Barmog'ingizni labingizga qo'ying: shhh! 🤫",
+  words:["sh|i|p","f|i|sh","sh|e|ll","sh|o|p","d|i|sh"]},
+ {c:2,id:"ch",g:"ch",name:"ch — poyezdcha",re:/ch/,bt:"ch",eq:[["c","h"],"«ch»"],
+  uz:"<b>c</b> va <b>h</b> birga kelsa, «ch» bo'ladi — o'zbekcha «ch» kabi. Poyezd ovozini chiqaring: ch-ch-ch! 🚂",
+  words:["ch|i|ck","ch|i|p|s","ch|e|rr|y","l|u|n|ch","ch|ee|s|e"]},
+ {c:2,id:"th",g:"th",name:"th — til chiqar",re:/th/,bt:"th",eq:[["t","h"],"«th» 👅"],
+  uz:"<b>t</b> va <b>h</b> birga — «th». O'zbek tilida bunday tovush yo'q! Til uchini tishlaringiz orasiga qo'yib, ohista havo puflang 👅.",
+  words:["th|r|ee","th|u|mb","b|a|th","t|ee|th","th|i|n|k"]},
+ {c:2,id:"ng",g:"ng",name:"ng — tong kabi",re:/ng/,bt:"ng",eq:[["n","g"],"«ng»"],
+  uz:"<b>n</b> va <b>g</b> birga — «ng». O'zbekcha «to<b>ng</b>», «ming» so'zlaridagi kabi. <b>g</b> alohida eshitilmaydi!",
+  words:["r|i|ng","k|i|ng","s|o|ng","s|i|ng","b|a|ng"]},
+ {c:2,id:"whph",g:"wh ph",name:"wh · ph",re:/wh|ph/,bt:"wh ph",
+  uz:"<b>wh</b> — «u» deb o'qiladi (w kabi). <b>ph</b> esa «f» deb o'qiladi: phone → «foun» 📱.",
+  sounds:[["wh","«u» — whale","whale"],["ph","«f» — phone","phone"]],
+  words:["wh|a|l|e","wh|i|t|e","ph|o|n|e","ph|o|t|o","d|o|l|ph|i|n","e|l|e|ph|a|n|t"]},
+
+ {c:3,id:"ee",g:"ee",name:"ee — uzun i",re:/ee/,bt:"ee",eq:[["e","e"],"«i»"],
+  uz:"Ikkita <b>e</b> kelsa, uzun «i» deb o'qiladi: b‑ee → «bii» 🐝. Keng jilmayib ayting: iiii! 😁",
+  words:["b|ee","t|r|ee","f|ee|t","sh|ee|p","g|r|ee|n","s|ee|d"]},
+ {c:3,id:"ea",g:"ea",name:"ea — bu ham «i»",re:/ea/,bt:"ea",eq:[["e","a"],"«i»"],
+  uz:"<b>e</b> va <b>a</b> birga kelsa ham ko'pincha uzun «i» bo'ladi: t‑ea → «tii» 🍵. Demak <b>ee</b> va <b>ea</b> — egizaklar!",
+  words:["t|ea","l|ea|f","s|ea","p|ea|ch","m|ea|t"]},
+ {c:3,id:"ai",g:"ai",name:"ai / ay — «ey»",re:/ai|ay/,bt:"ai ay",eq:[["a","i"],"«ey»"],
+  uz:"<b>a</b> va <b>i</b> (yoki <b>a</b> va <b>y</b>) birga kelsa, «ey» deb o'qiladi: r‑ai‑n → «reyn» 🌧️. So'z o'rtasida <b>ai</b>, oxirida <b>ay</b> yoziladi.",
+  words:["r|ai|n","t|r|ai|n","s|n|ai|l","n|ai|l","p|ai|n|t","p|l|ay"]},
+ {c:3,id:"magic",g:"a‑e",name:"Sehrli e",re:/[aiou][^aeiou]e$/,bt:"_e",magic:1,eq:[["i","_","e"],"«ay»"],
+  uz:"So'z oxiridagi <b>e</b> — sehrgar 🪄! U o'zi o'qilmaydi, lekin oldingi unlini o'z <b>nomini</b> aytishga majbur qiladi: kit «kit» → kite «kayt» 🪁.",
+  sounds:[["a_e","«ey» — cake","cake"],["i_e","«ay» — bike","bike"],["o_e","«ou» — bone","bone"],["u_e","«yu» — cube","cube"]],
+  words:["c|a|k|e","b|i|k|e","k|i|t|e","b|o|n|e","c|u|b|e","h|o|m|e"]},
+ {c:3,id:"oa",g:"oa",name:"oa / ow — «ou»",re:/oa|ow/,bt:"oa ow",eq:[["o","a"],"«ou»"],
+  uz:"<b>o</b> va <b>a</b> birga kelsa, «ou» deb o'qiladi: b‑oa‑t → «bout» ⛵. So'z oxirida ko'pincha <b>ow</b> yoziladi: snow → «snou» ❄️.",
+  words:["b|oa|t","g|oa|t","c|oa|t","s|oa|p","s|n|ow","b|ow|l"]},
+ {c:3,id:"igh",g:"igh",name:"ie · igh · y — «ay»",re:/ie|igh|y$/,bt:"ie igh y",
+  uz:"«ay» tovushini uch xil yozish mumkin: <b>ie</b> (pie 🥧), <b>igh</b> (light 💡 — g va h o'qilmaydi!), qisqa so'z oxiridagi <b>y</b> (fly 🪰).",
+  sounds:[["ie","«ay» — pie","pie"],["igh","«ay» — light","light"],["y","«ay» — fly","fly"]],
+  words:["p|ie","t|ie","l|igh|t","n|igh|t","f|l|y","c|r|y"]},
+ {c:3,id:"ue",g:"ue",name:"ue · ew — «yu / u»",re:/ue|ew/,bt:"ue ew",eq:[["u","e"],"«u»"],
+  uz:"<b>ue</b> va <b>ew</b> — uzun «u» yoki «yu» deb o'qiladi: blue → «bluu» 🔵, new → «nyu» 🆕.",
+  words:["g|l|ue","b|l|ue","n|ew","s|c|r|ew","s|t|ew"]},
+ {c:3,id:"oo",g:"oo",name:"oo — «u» deb o'qiladi",re:/oo/,bt:"oo",eq:[["o","o"],"«uu»"],
+  uz:"Ikkita <b>o</b> kelsa, «u» deb o'qiladi: m‑oo‑n → «muun» 🌙. Boyqush ham «uu-uu» deydi 🦉",
+  words:["m|oo|n","s|p|oo|n","b|oo|t","z|oo","f|oo|d","p|oo|l"]},
+ {c:3,id:"oo2",g:"oo",name:"oo — qisqa «u»",re:/oo/,bt:"oo",eq:[["o","o"],"«u»"],
+  uz:"Ba'zi so'zlarda <b>oo</b> qisqa «u» bo'ladi: b‑oo‑k → «buk» 📚. Uzun «muun» va qisqa «buk» farqini eshiting!",
+  words:["b|oo|k","f|oo|t","c|oo|k","w|oo|l","l|oo|k"]},
+
+ {c:4,id:"ar",g:"ar",name:"ar — «aa»",re:/ar/,bt:"ar",eq:[["a","r"],"«aa»"],
+  uz:"<b>ar</b> — og'izni keng ochib, uzun «aa» deymiz. <b>r</b> deyarli eshitilmaydi: car → «kaa» 🚗, star → «staa» ⭐.",
+  words:["c|ar","s|t|ar","f|ar|m","sh|ar|k","ar|m","p|ar|k"]},
+ {c:4,id:"or",g:"or",name:"or — «oo»",re:/or/,bt:"or",eq:[["o","r"],"«oo»"],
+  uz:"<b>or</b> — uzun «oo» deb o'qiladi, <b>r</b> deyarli eshitilmaydi: fork → «fook» 🍴, horse → «hoos» 🐴.",
+  words:["f|or|k","h|or|s|e","c|or|n","s|t|or|m","h|or|n"]},
+ {c:4,id:"er",g:"er",name:"er · ir · ur",re:/er|ir|ur/,bt:"er ir ur",
+  uz:"<b>er</b>, <b>ir</b>, <b>ur</b> — uchalasi bir xil o'qiladi! O'zbek tilida yo'q tovush: «e» bilan «o» o'rtasida, lablar bo'sh: bird → «bööd» 🐦.",
+  sounds:[["er","«ö» — burger","burger"],["ir","«ö» — bird","bird"],["ur","«ö» — turtle","turtle"]],
+  words:["b|ir|d","g|ir|l","sh|ir|t","t|ur|t|le","p|ur|s|e","b|ur|g|er"]},
+ {c:4,id:"ou",g:"ou",name:"ou · ow — «au»",re:/ou|ow/,bt:"ou ow",eq:[["o","u"],"«au»"],
+  uz:"<b>ou</b> va <b>ow</b> — «au» deb o'qiladi. Biror narsa og'risa aytiladigan «auu!» 🤕: cow → «kau» 🐄, mouse → «maus» 🐭.",
+  words:["h|ou|s|e","m|ou|s|e","c|l|ou|d","c|ow","ow|l","c|l|ow|n"]},
+ {c:4,id:"oi",g:"oi",name:"oi · oy — «oy»",re:/oi|oy/,bt:"oi oy",eq:[["o","i"],"«oy»"],
+  uz:"<b>oi</b> va <b>oy</b> — o'zbekcha «oy» 🌙 kabi o'qiladi! So'z o'rtasida <b>oi</b> (coin 🪙), oxirida <b>oy</b> (boy 👦).",
+  words:["c|oi|n","b|oy","t|oy","oi|l","p|oi|n|t"]},
+ {c:4,id:"air",g:"air",name:"air · ear",re:/air|ear/,bt:"air ear",
+  uz:"<b>air</b> — «ea» deb o'qiladi: chair → «chea» 🪑. <b>ear</b> — «ia»: ear → «ia» 👂. Ikkalasida ham <b>r</b> deyarli eshitilmaydi.",
+  sounds:[["air","«ea» — chair","chair"],["ear","«ia» — ear","ear"]],
+  words:["ch|air","h|air","f|air","ear","b|ear|d"]},
+
+ {c:5,id:"softcg",g:"ce gi",name:"Yumshoq c va g",re:/c(?=[eiy])|g(?=[eiy])/,bt:"ce ci ge gi",
+  uz:"<b>c</b> harfidan keyin <b>e, i, y</b> kelsa — «s» deb o'qiladi (city → «siti»). <b>g</b> dan keyin <b>e, i</b> kelsa — ko'pincha «j» (giraffe → «jiraf» 🦒).",
+  sounds:[["ce ci","«s» — city","city"],["ge gi","«j» — giraffe","giraffe"]],
+  words:["c|i|t|y","p|e|n|c|i|l","m|i|c|e","g|i|r|a|ff|e","g|e|m","o|r|a|n|g|e"]},
+ {c:5,id:"silent",g:"kn wr",name:"Jim harflar",re:/kn|wr|mb/,bt:"kn wr mb",
+  uz:"Ba'zi harflar yoziladi-yu, o'qilmaydi! 🤫 <b>kn</b> → «n» (knife → «nayf»), <b>wr</b> → «r» (write → «rayt»), <b>mb</b> → «m» (lamb → «lem»).",
+  sounds:[["kn","«n» — knife","knife"],["wr","«r» — write","write"],["mb","«m» — lamb","lamb"]],
+  words:["kn|i|f|e","kn|ee","kn|o|t","wr|i|t|e","l|a|mb"]},
+ {c:5,id:"yi",g:"‑y",name:"Oxirdagi y — «i»",re:/y$/,bt:"…y",eq:[["y"],"«i»"],
+  uz:"Uzun so'z oxirida <b>y</b> kelsa, «i» deb o'qiladi: baby → «beybi» 👶, happy → «hepi» 😀.",
+  words:["b|a|b|y","c|a|n|d|y","h|a|pp|y","b|u|nn|y","p|u|pp|y"]},
+ {c:5,id:"tricky",g:"I you",name:"Qiyin so'zlar",re:/e$|o$/,bt:"he we go no",
+  uz:"Bu so'zlar qoidaga bo'ysunmaydi — ularni yod olamiz! <b>I</b> → «ay», <b>you</b> → «yu», <b>they</b> → «dey». <b>he, she, we</b> oxiridagi e — «i»; <b>go, no</b> oxiridagi o — «ou».",
+  words:["I","y|ou","h|e","sh|e","w|e","th|ey","g|o","n|o"]}
+];
+L.forEach(l=>l.plain=l.words.map(w=>w.replace(/\|/g,"")));
+const ALL=[...new Set(L.flatMap(l=>l.plain))];
+const STEPS=["O'rgan","Tingla","So'z yasa","Pufakcha","Yulduz"];
+
+const app=document.getElementById("app");
+let prog={stars:{}};
+try{const s=JSON.parse(localStorage.getItem("fonika-v1")||"null");if(s&&s.stars)prog=s}catch(e){}
+const S={view:"map",li:0,step:0,miss:0};
+
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hl=(w,l)=>l.magic?w.replace(/([aeiou])([^aeiou])e$/,"<b>$1</b>$2<b>e</b>"):l.re?w.replace(new RegExp(l.re.source,"g"),m=>"<b>"+m+"</b>"):w;
+const save=()=>{try{localStorage.setItem("fonika-v1",JSON.stringify(prog))}catch(e){};document.getElementById("total").textContent=L.reduce((a,l)=>a+(prog.stars[l.id]||0),0);document.getElementById("max").textContent=L.length*3};
+const open=i=>prog.all||i===0||(prog.stars[L[i].id]||0)>0||(prog.stars[L[i-1].id]||0)>0;
+
+let voice=null,warned=false;
+const pickVoice=()=>{try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t,r){try{const s=window.speechSynthesis;if(!s)throw 0;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:"en-US";if(voice)u.voice=voice;u.rate=r||.72;u.pitch=1.15;s.speak(u)}catch(e){if(!warned){warned=true;toast("Bu brauzerda ovoz yo'q. So'zni o'zingiz o'qib bering 🙂")}}}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3500)}
+let ac;
+function beep(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.connect(g);g.connect(ac.destination);if(ok){o.type="sine";o.frequency.setValueAtTime(660,t);o.frequency.setValueAtTime(990,t+.1)}else{o.type="triangle";o.frequency.setValueAtTime(200,t);o.frequency.linearRampToValueAtTime(140,t+.25)}g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.start(t);o.stop(t+.34)}catch(e){}}
+function confetti(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;const fx=document.getElementById("fx"),c=["#ff5a5f","#1f56e0","#1fae63","#ffd84d","#a259ff"];for(let i=0;i<(n||50);i++){const e=document.createElement("i");e.style.left=Math.random()*100+"vw";e.style.background=c[i%5];e.style.animationDelay=Math.random()*.6+"s";fx.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+const shake=el=>{el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake")};
+
+function stop(){clearInterval(S.timer);S.timer=null}
+
+function renderMap(){
+  stop();S.view="map";
+  const stopBtn=(l,i)=>{const s=prog.stars[l.id]||0,o=open(i);
+   return `<button class="stop ${o?"":"lock"} ${s?"done":""}" data-act="go" data-i="${i}" ${o?"":"aria-disabled=\"true\""}>
+    <span class="g">${o?l.g:"🔒"}</span><span><span class="n">${i+1}-dars</span><br><span class="t">${l.name}</span><br><span class="st">${"⭐".repeat(s)}${"☆".repeat(3-s)}</span></span></button>`};
+  app.innerHTML=`<div class="map"><h2>Darslar xaritasi 🗺️</h2>
+   <p class="lead">${L.length} ta dars, 6 bo'lim. Har bir darsni tugatsangiz, keyingisi ochiladi.</p>
+   ${C.map((c,ci)=>{const ls=L.map((l,i)=>[l,i]).filter(x=>x[0].c===ci),d=ls.filter(x=>prog.stars[x[0].id]).length;
+     return `<div class="chap"><h3><span>${ci+1}-bo'lim</span> ${c} <small>${d}/${ls.length}</small></h3>${ls.map(x=>stopBtn(x[0],x[1])).join("")}</div>`}).join("")}
+   <button class="ghost unl" data-act="all">${prog.all?"🔒 Ketma-ketlikni qaytarish":"🔓 Hamma darslarni ochish (ustozlar uchun)"}</button></div>`;
+  save();
+}
+
+function renderLesson(){
+  stop();const l=L[S.li];
+  app.innerHTML=`<div class="top"><button class="ghost" data-act="map">← Xarita</button><h2>${S.li+1}. ${l.name}</h2>
+   <div class="steps">${STEPS.map((s,i)=>`<span class="${i<S.step?"ok":i===S.step?"on":""}">${s}</span>`).join("")}</div></div>
+   <div class="panel" id="stage"></div>`;
+  [learn,listen,build,bubbles,done][S.step](document.getElementById("stage"),l);
+  window.scrollTo({top:app.offsetTop-10,behavior:"smooth"});
+}
+const next=()=>{S.step++;renderLesson()};
+
+function learn(st,l){
+  st.innerHTML=`${l.eq?`<div class="eq">${l.eq[0].map(x=>`<span class="t">${x}</span>`).join('<span class="op">+</span>')}<span class="op">=</span><span class="t uz">${l.eq[1]}</span></div>`:""}
+  <p class="rule">${l.uz}</p>
+  ${l.sounds?`<div class="snd">${l.sounds.map(s=>`<button class="sbtn" data-say="${s[2]}"><b>${s[0]}</b><small>${s[1]}</small></button>`).join("")}</div>`:""}
+  <h3>Rasmni bosing va tinglang 👇</h3>
+  <div class="words">${l.words.map((w,i)=>`<button class="wc" data-say="${l.plain[i]}"><span class="em">${W[l.plain[i]]}</span><span class="wd">${hl(l.plain[i],l)}</span><span class="ch">${w.split("|").join(" · ")}</span></button>`).join("")}</div>
+  <button class="big" data-act="next">O'yinni boshlash ▶</button>`;
+}
+
+function listen(st,l){
+  if(!S.pool){S.pool=shuf(l.plain).slice(0,5);S.r=0}
+  if(S.r>=S.pool.length){S.pool=null;return next()}
+  const t=S.pool[S.r],opts=shuf([t,...shuf(l.plain.filter(x=>x!==t)).slice(0,2)]);
+  st.innerHTML=`<p class="ask">Tinglang va to'g'ri rasmni bosing 👂</p>
+   <button class="spk" data-act="replay" aria-label="Qayta eshitish">🔊</button>
+   <div class="opts">${opts.map(o=>`<button class="op2" data-act="pick" data-w="${o}"><span class="em">${W[o]}</span><span class="wd">${hl(o,l)}</span></button>`).join("")}</div>
+   <div class="cnt">${S.r+1} / ${S.pool.length}</div>`;
+  S.t=t;setTimeout(()=>say(t),350);
+}
+
+function build(st,l){
+  if(!S.pool){S.pool=shuf(l.words).slice(0,4);S.r=0}
+  if(S.r>=S.pool.length){S.pool=null;return next()}
+  const w=S.pool[S.r],ch=w.split("|"),others=[...new Set(L.flatMap(x=>x.words.flatMap(y=>y.split("|"))))].filter(c=>!ch.includes(c));
+  S.ch=ch;S.f=0;S.w=w.replace(/\|/g,"");
+  const tiles=shuf([...ch,others[Math.random()*others.length|0]]);
+  st.innerHTML=`<p class="ask">So'zni yig'ing! Bo'laklarni to'g'ri tartibda bosing 🧩</p>
+   <button class="bigem" data-say="${S.w}" style="background:none">${W[S.w]}</button>
+   <div class="slots">${ch.map((_,i)=>`<span class="slot" id="s${i}"></span>`).join("")}</div>
+   <div class="tiles">${tiles.map(c=>`<button class="tile" data-act="tile" data-c="${c}">${c}</button>`).join("")}</div>
+   <div class="cnt">${S.r+1} / ${S.pool.length}</div>`;
+  setTimeout(()=>say(S.w),350);
+}
+
+function bubbles(st,l){
+  const yes=l.plain.filter(w=>l.re.test(w)),no=ALL.filter(w=>!l.re.test(w));
+  S.got=0;S.goal=6;
+  st.innerHTML=`<p class="ask">Ichida <span class="target">${l.bt}</span> bor pufakchalarni portlating! 🫧</p>
+   <div class="cnt" id="gc">0 / ${S.goal}</div><div class="pond" id="pond"></div>`;
+  const pond=document.getElementById("pond");
+  const spawn=()=>{const y=Math.random()<.5,w=(y?yes:no)[Math.random()*(y?yes:no).length|0];
+    const b=document.createElement("button");b.className="bub";b.dataset.act="bub";b.dataset.y=y?1:0;b.dataset.w=w;
+    b.innerHTML=`<span class="em">${W[w]}</span><span class="w">${w}</span>`;
+    b.style.left=Math.random()*Math.max(0,pond.clientWidth-122)+"px";b.style.animationDuration=(5.5+Math.random()*2)+"s";
+    b.addEventListener("animationend",e=>{if(e.animationName==="rise")b.remove()});pond.appendChild(b)};
+  spawn();setTimeout(spawn,500);S.timer=setInterval(spawn,1150);
+}
+
+function done(st,l){
+  const s=S.miss<=2?3:S.miss<=5?2:1;prog.stars[l.id]=Math.max(prog.stars[l.id]||0,s);save();
+  confetti(70);beep(true);
+  const last=S.li===L.length-1;if(!last&&L[S.li+1].c!==l.c)setTimeout(()=>toast("Yangi bo'lim ochildi: "+C[L[S.li+1].c]+" 🎉"),600);
+  st.innerHTML=`<p class="ask">${last?"Barakalla! Hamma darslarni tugatdingiz! 🏆":"Zo'r! Dars tugadi! 🎉"}</p>
+   <div class="stars">${"⭐".repeat(s)}${"☆".repeat(3-s)}</div>
+   <p class="rule">Xatolar: ${S.miss}. ${s<3?"Yana o'ynab, 3 ta yulduz yig'ishga urinib ko'ring!":"Ajoyib natija!"}</p>
+   <div class="row"><button class="ghost" data-act="again">↺ Qayta o'ynash</button>${last?`<button class="big" data-act="map">Xaritaga</button>`:`<button class="big" data-act="nextl">Keyingi dars ▶</button>`}</div>`;
+}
+
+function startLesson(i){S.li=i;S.step=0;S.miss=0;S.pool=null;S.view="lesson";renderLesson()}
+
+app.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.say)say(b.dataset.say);
+  const a=b.dataset.act;
+  if(a==="go"){const i=+b.dataset.i;if(!open(i)){toast("Avval oldingi darsni tugating 🙂");shake(b);return}startLesson(i)}
+  else if(a==="map"){renderMap();window.scrollTo({top:app.offsetTop-10,behavior:"smooth"})}
+  else if(a==="next")next();
+  else if(a==="all"){prog.all=!prog.all;renderMap()}
+  else if(a==="replay")say(S.t);
+  else if(a==="pick"){
+    if(S.lockPick)return;
+    if(b.dataset.w===S.t){S.lockPick=true;b.classList.add("good");beep(true);say(S.t);setTimeout(()=>{S.lockPick=false;S.r++;renderLesson()},1000)}
+    else{S.miss++;beep(false);shake(b)}}
+  else if(a==="tile"){
+    if(b.dataset.c===S.ch[S.f]){const sl=document.getElementById("s"+S.f);sl.textContent=b.dataset.c;sl.classList.add("f");b.classList.add("used");S.f++;beep(true);
+      if(S.f===S.ch.length){say(S.w);confetti(25);setTimeout(()=>{S.r++;renderLesson()},1400)}}
+    else{S.miss++;beep(false);shake(b)}}
+  else if(a==="bub"){
+    if(b.classList.contains("pop"))return;
+    if(b.dataset.y==="1"){b.classList.add("pop");beep(true);say(b.dataset.w);S.got++;document.getElementById("gc").textContent=S.got+" / "+S.goal;setTimeout(()=>b.remove(),320);
+      if(S.got>=S.goal){stop();setTimeout(next,900)}}
+    else{S.miss++;beep(false);shake(b)}}
+  else if(a==="again")startLesson(S.li);
+  else if(a==="nextl")startLesson(S.li+1);
+});
+
+const h=window.claude&&window.claude.hot;
+if(h&&h.snapshot)h.snapshot(()=>({prog}));
+const start=d=>{if(d&&d.prog&&d.prog.stars&&!Object.keys(prog.stars).length)prog=d.prog;renderMap()};
+if(h&&h.ready)h.ready(start);else start(h&&h.data||{});
+}
+</script>
+</body>
+</html>
